@@ -1,0 +1,11 @@
+{
+  "port": "COM1",
+  "baudRate": 9600,
+  "zone": "NCR",
+  "station": "ORAI",
+  "operator": "AMIT KUMAR",
+  "operatorCode": "CLIENT",
+  "windowNo": "",
+  "shiftNo": "",
+  "message": "Welcome to Indian Railways. Please wait while we process your request."
+}
