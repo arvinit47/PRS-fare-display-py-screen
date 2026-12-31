@@ -226,6 +226,7 @@ class SerialFrameParser:
                 print(f"PRS subfunction: {subfunction}")
                 payload = bytes(self.buffer[length_end:end])
                 if subfunction == b"02111":
+                    output.append({"type": "clear-screen"})
                     output.append({"type": "serial-data", "data": map_prs_fields(parse_prs_fields(payload))})
                 elif subfunction == b"02112":
                     output.append({"type": "serial-data", "data": {"protocol": "PRS", "type": "qr_code", "qr_url": _decode(payload)}})
