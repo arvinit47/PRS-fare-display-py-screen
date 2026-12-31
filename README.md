@@ -28,6 +28,6 @@ Settings are stored in `config.json` beside `main.py`. Keep the `assets` directo
 
 ## Configuration fields
 
-The settings screen edits the serial port, baud rate, railway zone, station, operator name and code, window number, shift number, and scrolling message. The operator code appears in the top header; window and shift values stay in settings and do not join the operator name. A QR code is rendered for PRS QR frames. If `qrcode` is unavailable, its URL is shown in the QR area instead.
+The settings screen edits the serial port, baud rate, railway zone, station, operator name and code, window number, shift number, and scrolling message. A serial operator name takes precedence over the configured name. The operator code appears in the top header; window and shift values stay in settings and do not join the operator name. A QR code is rendered for PRS QR frames. If `qrcode` is unavailable, its URL is shown in the QR area instead.
 
 The original Electron files and frontend bundle remain in the project; `main.py` is the Python/Pygame application entry point.

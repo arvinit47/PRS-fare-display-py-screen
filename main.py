@@ -428,6 +428,10 @@ class FareDisplay:
         operator_code = (self.data.get("operator_code")
                          or (operator_details.get("OperatorCode", "") if isinstance(operator_details, dict) else "")
                          or self.settings.get("operatorCode", ""))
+        operator_name = (self.data.get("operator_name")
+                         or self.data.get("Operator")
+                         or (operator_details.get("Operator", "") if isinstance(operator_details, dict) else "")
+                         or self.settings.get("operator", ""))
         code_rect = pygame.Rect(round(width * .65), 0, round(width * .15), header_h)
         self._text(self.screen, f"OPERATOR CODE\n{operator_code}", code_rect, color=MAROON,
                    font=self.fonts["tiny"], max_lines=2)
@@ -486,11 +490,10 @@ class FareDisplay:
         self._draw_cell(0, 4, rows[6], heights[6], "OPERATOR NAME", label=True, font=self.fonts["small"])
         operator_rect = self._column_rect(4, rows[6], width - 8, heights[6], 4, 12)
         self._panel(operator_rect, BLACK, (45, 45, 45))
-        self._text(self.screen, self.settings.get("operator", ""), operator_rect,
-                   font=self.fonts["small"], max_lines=1)
+        self._text(self.screen, operator_name, operator_rect, font=self.fonts["small"], max_lines=1)
         zone_rect = self._column_rect(4, rows[6], width - 8, heights[6], 16, 8)
         self._panel(zone_rect, WHITE, BORDER)
-        self._text(self.screen, f"{self.settings.get('zone', '')}  ·  {self.settings.get('station', '')}",
+        self._text(self.screen, f"{self.settings.get('zone', '')}  -  {self.settings.get('station', '')}",
                    zone_rect, color=MAROON, font=self.fonts["small"], max_lines=1)
 
         marquee_rect = pygame.Rect(0, height - bottom_h, width, bottom_h)
