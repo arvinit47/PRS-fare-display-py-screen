@@ -683,6 +683,8 @@ class FareDisplay:
                     amount = parse_qs(urlparse(incoming.get("qr_url", "")).query).get("am", [""])[0]
                     if amount:
                         incoming["total_fare"] = amount
+                elif incoming.get("protocol") == "PRS" and incoming.get("type") == "payment_status":
+                    incoming["payment_message"] = incoming.get("message", "")
                 self.data.update(incoming)
                 self._add_log("Parsed", json.dumps(incoming, ensure_ascii=False))
             elif kind == "clear-screen":
