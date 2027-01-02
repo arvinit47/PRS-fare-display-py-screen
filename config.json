@@ -1,9 +1,9 @@
 {
-  "port": "COM1",
+  "port": "ttyUSB0",
   "baudRate": 9600,
   "zone": "NCR",
   "station": "ORAI",
-  "operator": "AMIT KUMAR",
+  "operator": "ADMIN",
   "operatorCode": "CLIENT",
   "windowNo": "",
   "shiftNo": "",
